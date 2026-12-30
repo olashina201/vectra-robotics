@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VECTRA — Autonomous Robotics for the Physical Economy</title>
+  <meta name="description" content="Next-generation autonomous humanoids, inspection quadrupeds, and mobile logistics fleets unified under one operating system. Launching 2027." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- Floating Capsule Navbar (morphs into split floating header on scroll) -->
+  <header class="nav-shell" id="navShell">
+    <div class="nav-capsule" id="navCapsule">
+      <a href="#top" class="brand-circle" aria-label="Vectra Robotics Home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5.5 6.5L12 18.5L18.5 6.5" stroke="#eef2fa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="7.5" r="1.6" fill="#adceff"/>
+        </svg>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#fleet">Fleet</a>
+        <a href="#platform">Vectra OS</a>
+        <a href="#deployments">Deployments</a>
+        <a href="#safety">Safety</a>
+        <a href="#milestones">2027 Roadmap</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-tickers">
+          <button class="ticker-pill" data-open-finder type="button">
+            <span>2027 Cohort</span>
+            <span class="ticker-dot"></span>
+          </button>
+          <span class="ticker-pill">
+            <span>99.94% SLA</span>
+          </span>
+        </div>
+
+        <button class="pill-btn pill-btn-sm" data-open-pilot type="button">Book Pilot</button>
+
+        <button class="menu-circle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Glass Navigation Menu -->
+    <div class="nav-drawer" id="navDrawer" hidden>
+      <a href="#fleet" class="drawer-link">Fleet &amp; Benchmarks</a>
+      <a href="#platform" class="drawer-link">Vectra OS Platform</a>
+      <a href="#deployments" class="drawer-link">2027 Deployments</a>
+      <a href="#safety" class="drawer-link">Safety &amp; Precision</a>
+      <a href="#milestones" class="drawer-link">2027 Roadmap</a>
+      <div class="drawer-actions">
+        <button class="pill-btn" data-open-finder type="button">Solution Finder</button>
+        <button class="pill-btn pill-btn-ghost" data-open-pilot type="button">Reserve 2027 Pilot</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO SECTION (plate-base, full-bleed 100dvh) -->
+    <section class="hero plate-base">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/ethena-hero.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-sky-glow"></div>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-center reveal">
+          <h1 class="type-display gradient-text">
+            Autonomous Robotics<br />
+            for the Physical Economy
+          </h1>
+          <div class="hero-cta-wrap">
+            <button class="pill-btn pill-btn-lg" data-open-pilot type="button">Reserve 2027 Pilot</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip reveal">
+          <div class="kpi-cell">
+            <span class="kpi-label">Fleet Uptime SLA</span>
+            <span class="kpi-value">99.94%</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">Autonomous Shift Hours</span>
+            <span class="kpi-value" id="heroHours">142,840+</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">Floor Deployment</span>
+            <span class="kpi-value">&lt; 14 Days</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BENCHMARK COMPARISON SECTION (plate-raised) -->
+    <section class="section plate-raised" id="fleet">
+      <div class="container split-50">
+        <div class="split-copy reveal">
+          <h2 class="type-h2 gradient-text">The Inflection Point:<br />Physical AI</h2>
+          <p class="lead-ink">
+            General-purpose robotics unified under a single operating system unlocks continuous 24/7 industrial throughput without retrofitting your facility.
+          </p>
+          <p class="footnote-dim">
+            Effective autonomous shift utilization across multi-shift warehouse, assembly, and inspection benchmarks compared against legacy fixed automation and manual operations.
+          </p>
+        </div>
+
+        <div class="bars-stack reveal" aria-label="Operational Utilization Benchmark">
+          <div class="bar-row bar-primary">
+            <div class="bar-meta">
+              <span class="bar-name">
+                <span class="mini-emblem" aria-hidden="true">V</span>
+                Vectra Autonomous Fleet
+              </span>
+              <span class="bar-val">96.4%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bar-fill-ice" style="--target-w: 96.4%;"></div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Fixed Industrial Automation</span>
+              <span class="bar-val">58.0%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="--target-w: 58%;"></div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Legacy AGV / Manual Hybrid</span>
+              <span class="bar-val">41.5%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="--target-w: 41.5%;"></div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">Single-Shift Manual Ops</span>
+              <span class="bar-val">28.0%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="--target-w: 28%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VALUE PROPOSITION 3-CARD GRID (plate-base) -->
+    <section class="section plate-base" id="platform">
+      <div class="container">
+        <h2 class="type-h2 gradient-text section-title-left reveal">
+          Build with the next generation<br />of autonomous robotics
+        </h2>
+
+        <div class="value-rail">
+          <!-- Column 1: Odometer / Throughput Graphic -->
+          <article class="value-col reveal">
+            <div class="art-window card-art-fade">
+              <div class="art-odometer">
+                <span class="odo-ghost">2.8×</span>
+                <span class="odo-main gradient-text">3.2×</span>
+                <span class="odo-ghost">3.6×</span>
+              </div>
+              <span class="art-caption">CONTINUOUS SHIFT THROUGHPUT</span>
+            </div>
+            <h3 class="type-h3">Zero-CapEx RaaS Scaling</h3>
+            <p class="body-dim">
+              Deploy full humanoid, quadruped, and AMR fleets on a predictable monthly Robot-as-a-Service model with full SLA hardware swaps included.
+            </p>
+          </article>
+
+          <!-- Column 2: Orbital Fleet Network Graphic -->
+          <article class="value-col reveal">
+            <div class="art-window card-art-fade">
+              <svg class="art-svg" viewBox="0 0 320 200" fill="none" aria-hidden="true">
+                <ellipse cx="160" cy="100" rx="112" ry="52" stroke="rgba(173,206,255,0.22)" stroke-width="1"/>
+                <ellipse cx="160" cy="100" rx="76" ry="34" stroke="rgba(173,206,255,0.34)" stroke-width="1"/>
+                <circle cx="160" cy="100" r="22" fill="rgba(173,206,255,0.12)" stroke="rgba(173,206,255,0.55)" stroke-width="1.2"/>
+                <path d="M154 95L160 106L166 95" stroke="#eef2fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="62" cy="84" r="7" fill="#0d1219" stroke="#adceff" stroke-width="1.2"/>
+                <circle cx="258" cy="116" r="7" fill="#0d1219" stroke="#adceff" stroke-width="1.2"/>
+                <circle cx="188" cy="50" r="6" fill="#0d1219" stroke="#7ea2f3" stroke-width="1.2"/>
+                <circle cx="126" cy="148" r="6" fill="#0d1219" stroke="#7ea2f3" stroke-width="1.2"/>
+              </svg>
+              <span class="art-caption">VECTRA OS · VDA 5050 + ROS 2</span>
+            </div>
+            <h3 class="type-h3">One Unified Fleet OS</h3>
+            <p class="body-dim">
+              Orchestrate heterogeneous robots across assembly, logistics, and perimeter patrol from a single command plane synced directly with your WMS &amp; ERP.
+            </p>
+          </article>
+
+          <!-- Column 3: Dotted Illuminated Spatial Globe / Map -->
+          <article class="value-col reveal">
+            <div class="art-window card-art-fade">
+              <svg class="art-svg" viewBox="0 0 320 200" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="globeGlow" cx="50%" cy="45%" r="50%">
+                    <stop offset="0%" stop-color="#adceff" stop-opacity="0.38"/>
+                    <stop offset="70%" stop-color="#7ea2f3" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#05070b" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="160" cy="100" r="72" fill="url(#globeGlow)" stroke="rgba(173,206,255,0.22)" stroke-width="1"/>
+                <ellipse cx="160" cy="100" rx="72" ry="26" stroke="rgba(173,206,255,0.18)" stroke-width="1" stroke-dasharray="3 5"/>
+                <ellipse cx="160" cy="100" rx="34" ry="72" stroke="rgba(173,206,255,0.2)" stroke-width="1" stroke-dasharray="3 5"/>
+                <circle cx="136" cy="84" r="3" fill="#adceff"/>
+                <circle cx="184" cy="96" r="3" fill="#adceff"/>
+                <circle cx="162" cy="124" r="2.5" fill="#eef2fa"/>
+                <circle cx="146" cy="112" r="2" fill="#7ea2f3"/>
+                <circle cx="176" cy="72" r="2" fill="#eef2fa"/>
+              </svg>
+              <span class="art-caption">ZERO-INFRASTRUCTURE 3D SLAM</span>
+            </div>
+            <h3 class="type-h3">14-Day Floor Deployment</h3>
+            <p class="body-dim">
+              Spatial 3D SLAM mapping and pre-trained Vision-Language-Action policies let units onboard onto live factory and warehouse floors in under two weeks.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE FLEET SHOWCASE CAROUSEL (plate-raised) -->
+    <section class="section plate-raised" id="deployments">
+      <div class="container">
+        <h2 class="type-h2 gradient-text section-title-left reveal">
+          Where your fleet deploys in 2027
+        </h2>
+
+        <div class="category-tabs reveal" role="tablist" aria-label="Select robot class">
+          <button class="cat-tab active" data-slide="0" role="tab" aria-selected="true" type="button">Humanoids</button>
+          <button class="cat-tab" data-slide="1" role="tab" aria-selected="false" type="button">Quadrupeds</button>
+          <button class="cat-tab" data-slide="2" role="tab" aria-selected="false" type="button">Logistics AMR</button>
+        </div>
+
+        <div class="showcase-pair reveal">
+          <!-- Left Narrow Info Panel -->
+          <div class="panel showcase-info">
+            <div class="showcase-top">
+              <div class="showcase-badge" id="slideBadge">HUMANOID · FLAGSHIP</div>
+              <h3 class="type-h3 showcase-name" id="slideName">Vectra H1</h3>
+              <p class="body-dim" id="slideDesc">
+                Full-scale bipedal humanoid with 44 degrees of freedom, tactile dexterous hands, and onboard VLA autonomy engineered for human-centric assembly and tote handling.
+              </p>
+
+              <dl class="showcase-specs" id="slideSpecs">
+                <div><dt>Payload</dt><dd>25 kg</dd></div>
+                <div><dt>Runtime</dt><dd>6.5 hrs</dd></div>
+                <div><dt>RaaS</dt><dd>€2,950/mo</dd></div>
+              </dl>
+            </div>
+
+            <div class="showcase-bottom">
+              <button class="pill-btn" id="slideCta" type="button">Inspect Vectra H1</button>
+            </div>
+          </div>
+
+          <!-- Right Wide 3D Hardware Render Panel -->
+          <div class="showcase-visual">
+            <img id="slideImg" src="assets/ethena-h1.jpg" alt="Vectra H1 dark-mode studio render" />
+            <div class="showcase-visual-fade"></div>
+          </div>
+        </div>
+
+        <!-- Bottom-left Circular Pagination Controls -->
+        <div class="carousel-controls">
+          <button class="circle-nav" id="prevSlide" aria-label="Previous system" type="button">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="circle-nav" id="nextSlide" aria-label="Next system" type="button">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="carousel-counter" id="slideCounter">01 / 03</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SAFETY & TRANSPARENCY SECTION (plate-base) -->
+    <section class="section plate-base" id="safety">
+      <div class="container">
+        <div class="centered-head reveal">
+          <h2 class="type-h2 gradient-text">Unparalleled Safety &amp; Precision</h2>
+        </div>
+
+        <div class="kpi-strip kpi-strip-mid reveal">
+          <div class="kpi-cell">
+            <span class="kpi-label">EU Machinery Compliance</span>
+            <span class="kpi-value">100%</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">Teleop Handover Latency</span>
+            <span class="kpi-value">&lt; 38ms</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">24/7 Autonomous Redundancy</span>
+            <span class="kpi-value">99.94%</span>
+          </div>
+        </div>
+
+        <div class="tri-panels">
+          <!-- Card 1: Concentric Safety Gauge -->
+          <article class="panel tri-card reveal">
+            <div class="diagram-box">
+              <svg viewBox="0 0 220 140" fill="none" aria-hidden="true">
+                <circle cx="110" cy="74" r="54" stroke="rgba(173,206,255,0.16)" stroke-width="1"/>
+                <circle cx="110" cy="74" r="38" stroke="rgba(173,206,255,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
+                <circle cx="110" cy="74" r="22" stroke="rgba(173,206,255,0.5)" stroke-width="1.2"/>
+                <path d="M110 74L142 48" stroke="#adceff" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="110" cy="74" r="4" fill="#eef2fa"/>
+              </svg>
+            </div>
+            <h3 class="type-h3">Hardware Safety Envelopes</h3>
+            <p class="body-dim">
+              Redundant 3D safety LiDAR and joint-level torque limiting engineered to ISO 10218-1 and EU Machinery Regulation 2023/1230.
+            </p>
+            <button class="pill-btn pill-btn-ghost pill-btn-sm" data-open-finder type="button">Learn More</button>
+          </article>
+
+          <!-- Card 2: Orbital Node Ring -->
+          <article class="panel tri-card reveal">
+            <div class="diagram-box">
+              <svg viewBox="0 0 220 140" fill="none" aria-hidden="true">
+                <circle cx="110" cy="70" r="46" stroke="rgba(173,206,255,0.2)" stroke-width="1"/>
+                <circle cx="110" cy="24" r="5" fill="#090c13" stroke="#adceff" stroke-width="1.3"/>
+                <circle cx="156" cy="70" r="5" fill="#090c13" stroke="#adceff" stroke-width="1.3"/>
+                <circle cx="110" cy="116" r="5" fill="#090c13" stroke="#adceff" stroke-width="1.3"/>
+                <circle cx="64" cy="70" r="5" fill="#090c13" stroke="#adceff" stroke-width="1.3"/>
+                <line x1="110" y1="29" x2="110" y2="111" stroke="rgba(173,206,255,0.16)" stroke-width="1"/>
+                <line x1="69" y1="70" x2="151" y2="70" stroke="rgba(173,206,255,0.16)" stroke-width="1"/>
+                <circle cx="110" cy="70" r="11" fill="rgba(173,206,255,0.16)" stroke="#eef2fa" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <h3 class="type-h3">Real-Time Fleet Telemetry</h3>
+            <p class="body-dim">
+              Every actuator temperature, battery cell, and mission checkpoint is streamed continuously with verifiable audit trails and OTA diagnostics.
+            </p>
+            <button class="pill-btn pill-btn-ghost pill-btn-sm" data-open-finder type="button">Learn More</button>
+          </article>
+
+          <!-- Card 3: Isometric Cube Grid -->
+          <article class="panel tri-card reveal">
+            <div class="diagram-box">
+              <svg viewBox="0 0 220 140" fill="none" aria-hidden="true">
+                <polygon points="110,24 152,48 110,72 68,48" stroke="rgba(173,206,255,0.52)" fill="rgba(173,206,255,0.08)" stroke-width="1.1"/>
+                <polygon points="68,48 110,72 110,116 68,92" stroke="rgba(173,206,255,0.28)" fill="rgba(173,206,255,0.03)" stroke-width="1"/>
+                <polygon points="152,48 110,72 110,116 152,92" stroke="rgba(173,206,255,0.38)" fill="rgba(173,206,255,0.05)" stroke-width="1"/>
+                <line x1="110" y1="24" x2="110" y2="116" stroke="rgba(173,206,255,0.2)" stroke-dasharray="3 3"/>
+              </svg>
+            </div>
+            <h3 class="type-h3">Instant Human-in-the-Loop</h3>
+            <p class="body-dim">
+              Sub-40ms encrypted remote operator takeover ensures edge cases never stall production—while feeding new demonstrations back into the model.
+            </p>
+            <button class="pill-btn pill-btn-ghost pill-btn-sm" data-open-finder type="button">Learn More</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 2027 LAUNCH MILESTONES / HIGHLIGHTS (plate-raised) -->
+    <section class="section plate-raised" id="milestones">
+      <div class="container">
+        <div class="section-row-head reveal">
+          <h2 class="type-h2 gradient-text">2027 Launch Milestones</h2>
+          <button class="pill-btn pill-btn-ghost" data-open-finder type="button">Solution Finder</button>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="panel highlight-card reveal">
+            <div class="wave-banner wave-ice">
+              <span class="wave-wordmark">Q1 2027</span>
+            </div>
+            <div class="highlight-body">
+              <h3 class="type-h3">Private Lab Validation</h3>
+              <p class="body-dim">
+                Founding industrial partners benchmark custom tote-handling, inspection, and pallet workflows live in our robotics lab.
+              </p>
+              <button class="text-link" data-open-pilot type="button">Reserve lab demo →</button>
+            </div>
+          </article>
+
+          <article class="panel highlight-card reveal">
+            <div class="wave-banner wave-gold">
+              <span class="wave-wordmark">Q2 2027</span>
+            </div>
+            <div class="highlight-body">
+              <h3 class="type-h3">Founding Pilot Cohort</h3>
+              <p class="body-dim">
+                First 25 commercial RaaS units deploy on-site across manufacturing, energy, and high-bay logistics with dedicated engineers.
+              </p>
+              <button class="text-link" data-open-pilot type="button">Join pilot cohort →</button>
+            </div>
+          </article>
+
+          <article class="panel highlight-card reveal">
+            <div class="wave-banner wave-violet">
+              <span class="wave-wordmark">Q4 2027</span>
+            </div>
+            <div class="highlight-body">
+              <h3 class="type-h3">General Fleet Availability</h3>
+              <p class="body-dim">
+                Series production scale-up across Europe and North America with Vectra OS v2.0 multi-robot handoff and 14-day standard delivery.
+              </p>
+              <button class="text-link" data-open-finder type="button">Configure 2027 fleet →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CLOSING CTA SECTION (plate-base) -->
+    <section class="section closing-cta plate-base">
+      <div class="container closing-inner reveal">
+        <div class="closing-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M5.5 6.5L12 18.5L18.5 6.5" stroke="#eef2fa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="7.5" r="1.6" fill="#adceff"/>
+          </svg>
+        </div>
+        <h2 class="type-h2 gradient-text">Autonomous robotics<br />for the world</h2>
+        <div class="closing-actions">
+          <button class="pill-btn pill-btn-lg" data-open-pilot type="button">Reserve 2027 Pilot</button>
+          <button class="pill-btn pill-btn-lg pill-btn-ghost" data-open-finder type="button">Solution Finder</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER (plate-base) -->
+  <footer class="footer plate-base">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-tagline">Autonomous Robotics for the Physical Economy</p>
+        <p class="footer-copy">© 2027 Vectra Robotics. All rights reserved.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h4>Hardware</h4>
+          <a href="#deployments">Vectra H1 Humanoid</a>
+          <a href="#deployments">Vectra Q2 Quadruped</a>
+          <a href="#deployments">Vectra M4 AMR</a>
+          <a href="#fleet">Benchmarks</a>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <a href="#platform">Vectra OS</a>
+          <a href="#safety">Safety &amp; ISO 10218</a>
+          <a href="#safety">RaaS Economics</a>
+          <button class="footer-btn-link" data-open-finder type="button">Solution Finder</button>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="#milestones">2027 Roadmap</a>
+          <button class="footer-btn-link" data-open-pilot type="button">Founding Pilots</button>
+          <a href="mailto:founders@vectra-robotics.io">Contact Founders</a>
+          <a href="#safety">Compliance</a>
+        </div>
+      </div>
+
+      <div class="footer-socials" aria-label="Social links">
+        <a href="#top" class="social-circle" aria-label="X / Twitter">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#top" class="social-circle" aria-label="GitHub">GH</a>
+        <a href="mailto:founders@vectra-robotics.io" class="social-circle" aria-label="Email">@</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE SOLUTION FINDER MODAL (Ethena Glass Panel Aesthetic) -->
+  <div class="modal-backdrop" id="finderModal" hidden aria-modal="true" role="dialog" aria-labelledby="finderModalTitle">
+    <div class="panel modal-card">
+      <button class="modal-close" data-close-modal type="button" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <span class="modal-kicker">INTERACTIVE FLEET CONFIGURATOR</span>
+        <h3 class="type-h3 gradient-text" id="finderModalTitle">Which robotic solution fits your floor?</h3>
+      </div>
+
+      <div class="finder-progress-track">
+        <div class="finder-progress-fill" id="finderFill" style="width: 25%;"></div>
+      </div>
+
+      <div id="finderSteps">
+        <div class="f-step active" data-fstep="1">
+          <p class="f-q">1. Primary operating environment</p>
+          <div class="f-grid">
+            <button class="f-opt" data-key="env" data-val="manufacturing" type="button"><strong>Manufacturing Floor</strong><span>Assembly cells &amp; kitting</span></button>
+            <button class="f-opt" data-key="env" data-val="warehouse" type="button"><strong>Warehouse &amp; Logistics</strong><span>High-bay aisles &amp; docks</span></button>
+            <button class="f-opt" data-key="env" data-val="outdoor" type="button"><strong>Energy &amp; Outdoor</strong><span>Substations, stairs &amp; patrol</span></button>
+            <button class="f-opt" data-key="env" data-val="campus" type="button"><strong>Commercial Campus</strong><span>Airports, retail &amp; labs</span></button>
+          </div>
+        </div>
+
+        <div class="f-step" data-fstep="2">
+          <p class="f-q">2. First workflow to automate</p>
+          <div class="f-grid">
+            <button class="f-opt" data-key="task" data-val="dexterity" type="button"><strong>Dexterous Handling</strong><span>Totes, bins &amp; workstations</span></button>
+            <button class="f-opt" data-key="task" data-val="transport" type="button"><strong>Heavy Intralogistics</strong><span>Pallets &amp; racks up to 1,200 kg</span></button>
+            <button class="f-opt" data-key="task" data-val="inspection" type="button"><strong>Autonomous Inspection</strong><span>Thermal &amp; LiDAR patrol</span></button>
+            <button class="f-opt" data-key="task" data-val="hybrid" type="button"><strong>Multi-Robot Fleet</strong><span>Coordinated transport + arms</span></button>
+          </div>
+        </div>
+
+        <div class="f-step" data-fstep="3">
+          <p class="f-q">3. Target 2027 deployment scale</p>
+          <div class="f-grid cols-3">
+            <button class="f-opt" data-key="scale" data-val="1–2 Pilot Units" type="button"><strong>1–2 Units</strong><span>30-day ROI pilot</span></button>
+            <button class="f-opt" data-key="scale" data-val="3–10 Site Units" type="button"><strong>3–10 Units</strong><span>Full facility rollout</span></button>
+            <button class="f-opt" data-key="scale" data-val="10+ Enterprise Fleet" type="button"><strong>10+ Units</strong><span>Multi-site fleet</span></button>
+          </div>
+        </div>
+
+        <div class="f-step" data-fstep="4">
+          <p class="f-q">4. Preferred commercial model</p>
+          <div class="f-grid cols-3">
+            <button class="f-opt" data-key="model" data-val="RaaS" type="button"><strong>RaaS Monthly</strong><span>Zero CapEx + full SLA</span></button>
+            <button class="f-opt" data-key="model" data-val="Purchase" type="button"><strong>Direct Purchase</strong><span>Asset ownership + OS</span></button>
+            <button class="f-opt" data-key="model" data-val="Turnkey" type="button"><strong>Custom Turnkey</strong><span>Bespoke integration</span></button>
+          </div>
+        </div>
+
+        <div class="f-result" id="finderResult" hidden>
+          <span class="modal-kicker">2027 DEPLOYMENT BLUEPRINT</span>
+          <h4 class="type-h3" id="resTitle">Vectra H1 + Vectra OS</h4>
+          <p class="body-dim" id="resBody"></p>
+          <div class="res-stats">
+            <div><span>Estimate</span><strong id="resEst">€2,950 / mo</strong></div>
+            <div><span>Payback</span><strong id="resPayback">10–14 mos</strong></div>
+            <div><span>Compliance</span><strong>ISO 10218-1</strong></div>
+          </div>
+          <div class="f-result-actions">
+            <button class="pill-btn" id="resReserveBtn" type="button">Reserve This 2027 Slot</button>
+            <button class="pill-btn pill-btn-ghost" id="resRestartBtn" type="button">Start Over</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2027 FOUNDING PILOT RESERVATION MODAL -->
+  <div class="modal-backdrop" id="pilotModal" hidden aria-modal="true" role="dialog" aria-labelledby="pilotModalTitle">
+    <div class="panel modal-card">
+      <button class="modal-close" data-close-modal type="button" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <span class="modal-kicker">LIMITED TO 15 FOUNDING PARTNERS</span>
+        <h3 class="type-h3 gradient-text" id="pilotModalTitle">Reserve your 2027 pilot slot</h3>
+        <p class="body-dim">Priority hardware allocation, zero integration fees, and direct founding engineering support.</p>
+      </div>
+
+      <form class="pilot-form" id="pilotForm">
+        <div class="input-row">
+          <label><span>Full Name</span><input type="text" name="name" placeholder="Elena Vance" required /></label>
+          <label><span>Work Email</span><input type="email" name="email" placeholder="elena@company.com" required /></label>
+        </div>
+        <div class="input-row">
+          <label><span>Company</span><input type="text" name="company" placeholder="Nordic Automation GmbH" required /></label>
+          <label>
+            <span>Primary System</span>
+            <select name="system" id="pilotSystemSelect">
+              <option value="Vectra H1 (Humanoid)">Vectra H1 (Humanoid)</option>
+              <option value="Vectra Q2 (Quadruped)">Vectra Q2 (Quadruped)</option>
+              <option value="Vectra M4 (Logistics AMR)">Vectra M4 (Logistics AMR)</option>
+              <option value="Multi-Robot Fleet + Vectra OS">Multi-Robot Fleet + Vectra OS</option>
+            </select>
+          </label>
+        </div>
+        <button class="pill-btn pill-btn-lg pill-full" type="submit">Request 2027 Pilot Access</button>
+      </form>
+
+      <div class="pilot-done" id="pilotDone" hidden>
+        <div class="done-badge">✓</div>
+        <h4 class="type-h3">Pilot slot requested</h4>
+        <p class="body-dim" id="pilotDoneMsg">Our founding team will respond within 24 hours.</p>
+        <button class="pill-btn pill-btn-ghost pill-btn-sm" data-close-modal type="button">Return to page</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
